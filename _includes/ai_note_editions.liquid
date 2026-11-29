@@ -1,0 +1,50 @@
+{% assign paper = include.paper %}
+{% if paper.sections %}
+  {% assign entries = paper.sections | sort: 'number' %}
+{% else %}
+  {% assign entries = '' | split: '' | push: paper %}
+{% endif %}
+{% for entry in entries %}
+  {% assign label = paper.title %}
+  {% if entry.number %}
+    {% capture label %}{{ paper.title }}, Section {{ entry.number }}{% endcapture %}
+    <h3
+      id="{{ paper.topic | default: paper.title | slugify }}-section-{{ entry.number }}"
+      class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}"
+    >
+      Section {{ entry.number }}. {{ entry.title | escape }}
+    </h3>
+  {% endif %}
+  <div class="periodical">
+    <em
+      ><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%B %-d, %Y' }}</time></em
+    >
+  </div>
+  <div class="links">
+    {% if paper.paper_url and paper.paper_url != empty %}
+      <a class="btn btn-sm z-depth-0" href="{{ paper.paper_url | escape }}" title="Original paper">
+        {{- paper.paper_label | default: 'Original paper' | escape -}}
+      </a>
+    {% endif %}
+    {% if entry.pdfs.zh %}
+      <a
+        class="btn btn-sm z-depth-0"
+        href="{{ entry.pdfs.zh | relative_url }}"
+        hreflang="zh-Hans"
+        type="application/pdf"
+        aria-label="CH (Chinese PDF), {{ label | escape }}"
+        >CH</a
+      >
+    {% endif %}
+    {% if entry.pdfs.en %}
+      <a
+        class="btn btn-sm z-depth-0"
+        href="{{ entry.pdfs.en | relative_url }}"
+        hreflang="en"
+        type="application/pdf"
+        aria-label="EN (English PDF), {{ label | escape }}"
+        >EN</a
+      >
+    {% endif %}
+  </div>
+{% endfor %}

@@ -1,0 +1,21 @@
+---
+title: Log Abundance in Characteristic Zero
+link_title: false
+date: 2026-11-29
+topic: Abundance
+topic_color: "#176b5b"
+list_order: 2
+paper_url: https://cdn.jsdelivr.net/gh/openai/math@adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Log-abundance-in-characteristic-zero-September-24-2026/paper.pdf
+paper_label: OpenAI
+sections:
+  - number: 2
+    title: From Smooth Nonvanishing to Good Minimal Models
+    date: 2026-11-29
+    pdfs:
+      zh: /assets/pdf/ai-notes/abundance-section-2-ch.pdf
+      en: /assets/pdf/ai-notes/abundance-section-2-en.pdf
+---
+
+<div>
+  {% include ai_note_editions.liquid paper=page %}
+</div>

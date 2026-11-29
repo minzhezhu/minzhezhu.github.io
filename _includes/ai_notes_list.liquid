@@ -1,4 +1,6 @@
-{% assign notes = site.ai_notes | sort: 'date' | reverse %}
+{% assign ordered = site.ai_notes | where_exp: 'note', 'note.list_order' | sort: 'list_order' %}
+{% assign remaining = site.ai_notes | where_exp: 'note', 'note.list_order == nil' | sort: 'date' | reverse %}
+{% assign notes = ordered | concat: remaining %}
 {% if notes.size > 0 %}
   <div class="publications">
     <ol class="bibliography">
@@ -7,7 +9,9 @@
           <div class="row">
             {% if note.topic %}
               <div class="col-auto col-sm-2 abbr">
-                <span class="badge rounded w-100 text-white" style="background-color: #005daa">{{ note.topic | escape }}</span>
+                <span class="badge rounded w-100 text-white" style="background-color: {{ note.topic_color | default: '#005daa' | escape }}">
+                  {{- note.topic | escape -}}
+                </span>
               </div>
             {% endif %}
             <div class="col-12{% if note.topic %} col-sm-10{% endif %}">
@@ -21,38 +25,7 @@
               {% if note.description and note.description != empty %}
                 <div>{{ note.description | escape }}</div>
               {% endif %}
-              <div class="periodical">
-                <em
-                  ><time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%B %-d, %Y' }}</time></em
-                >
-              </div>
-              <div class="links">
-                {% if note.paper_url and note.paper_url != empty %}
-                  <a class="btn btn-sm z-depth-0" href="{{ note.paper_url | escape }}" title="Original paper">
-                    {{- note.paper_label | default: 'Original paper' | escape -}}
-                  </a>
-                {% endif %}
-                {% if note.pdfs.zh %}
-                  <a
-                    class="btn btn-sm z-depth-0"
-                    href="{{ note.pdfs.zh | relative_url }}"
-                    hreflang="zh-Hans"
-                    type="application/pdf"
-                    aria-label="CH (Chinese PDF), {{ note.title | escape }}"
-                    >CH</a
-                  >
-                {% endif %}
-                {% if note.pdfs.en %}
-                  <a
-                    class="btn btn-sm z-depth-0"
-                    href="{{ note.pdfs.en | relative_url }}"
-                    hreflang="en"
-                    type="application/pdf"
-                    aria-label="EN (English PDF), {{ note.title | escape }}"
-                    >EN</a
-                  >
-                {% endif %}
-              </div>
+              {% include ai_note_editions.liquid paper=note %}
             </div>
           </div>
         </li>
