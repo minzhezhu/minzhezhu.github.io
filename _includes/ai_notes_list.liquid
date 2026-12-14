@@ -15,13 +15,7 @@
               </div>
             {% endif %}
             <div class="col-12{% if note.topic %} col-sm-10{% endif %}">
-              <h2 class="title h6 mb-0">
-                {% if note.link_title == false %}
-                  {{ note.title | escape }}
-                {% else %}
-                  <a class="text-reset" href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
-                {% endif %}
-              </h2>
+              {% include ai_note_heading.liquid paper=note %}
               {% if note.description and note.description != empty %}
                 <div>{{ note.description | escape }}</div>
               {% endif %}

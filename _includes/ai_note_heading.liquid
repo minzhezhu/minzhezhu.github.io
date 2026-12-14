@@ -1,0 +1,21 @@
+{% capture heading %}
+  {% if include.standalone %}
+    <h1 class="post-title">{{ include.paper.title | escape }}</h1>
+  {% else %}
+    <h2 class="title h6 mb-0">
+      {% if include.paper.link_title == false %}
+        {{ include.paper.title | escape }}
+      {% else %}
+        <a class="text-reset" href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a>
+      {% endif %}
+    </h2>
+  {% endif %}
+{% endcapture %}
+{% if include.paper.sections %}
+  <div class="ai-note-heading links mb-2">
+    {{ heading }}
+    {% include ai_note_paper_link.liquid paper=include.paper %}
+  </div>
+{% else %}
+  {{ heading }}
+{% endif %}

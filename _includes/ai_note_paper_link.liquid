@@ -1,0 +1,5 @@
+{% if include.paper.paper_url and include.paper.paper_url != empty %}
+  <a class="btn btn-sm z-depth-0" href="{{ include.paper.paper_url | escape }}" title="Original paper">
+    {{- include.paper.paper_label | default: 'Original paper' | escape -}}
+  </a>
+{% endif %}

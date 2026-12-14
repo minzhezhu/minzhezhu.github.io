@@ -1,16 +1,6 @@
 {% assign paper = include.paper %}
-{% capture paper_link %}
-  {%- if paper.paper_url and paper.paper_url != empty -%}
-    <a class="btn btn-sm z-depth-0" href="{{ paper.paper_url | escape }}" title="Original paper">
-      {{- paper.paper_label | default: 'Original paper' | escape -}}
-    </a>
-  {%- endif -%}
-{% endcapture %}
 {% if paper.sections %}
   {% assign entries = paper.sections | sort: 'number' %}
-  {% if paper_link != empty %}
-    <div class="links mb-3">{{ paper_link }}</div>
-  {% endif %}
 {% else %}
   {% assign entries = '' | split: '' | push: paper %}
 {% endif %}
@@ -35,7 +25,9 @@
     >
   </div>
   <div class="links">
-    {% unless paper.sections %}{{ paper_link }}{% endunless %}
+    {% unless paper.sections %}
+      {% include ai_note_paper_link.liquid paper=paper %}
+    {% endunless %}
     {% if entry.pdfs.zh %}
       <a
         class="btn btn-sm z-depth-0"

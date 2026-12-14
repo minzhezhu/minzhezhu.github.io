@@ -1,5 +1,5 @@
 ---
-title: Log Abundance in Characteristic Zero
+title: A Guide to the Proof of Log Abundance in Characteristic Zero
 link_title: false
 date: 2026-11-29
 topic: Abundance
