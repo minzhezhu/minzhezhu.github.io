@@ -25,9 +25,6 @@
     >
   </div>
   <div class="links">
-    {% unless paper.sections %}
-      {% include ai_note_paper_link.liquid paper=paper %}
-    {% endunless %}
     {% if entry.pdfs.zh %}
       <a
         class="btn btn-sm z-depth-0"

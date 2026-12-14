@@ -11,7 +11,7 @@
     </h2>
   {% endif %}
 {% endcapture %}
-{% if include.paper.sections %}
+{% if include.paper.paper_url and include.paper.paper_url != empty %}
   <div class="ai-note-heading links mb-2">
     {{ heading }}
     {% include ai_note_paper_link.liquid paper=include.paper %}

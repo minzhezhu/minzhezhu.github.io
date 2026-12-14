@@ -12,4 +12,6 @@ pdfs:
   en: /assets/pdf/ai-notes/fujita-freeness-en.pdf
 ---
 
-[OpenAI PDF]({{ page.paper_url }}) · [中文 PDF]({{ page.pdfs.zh | relative_url }}) · [English PDF]({{ page.pdfs.en | relative_url }})
+<div>
+  {% include ai_note_editions.liquid paper=page %}
+</div>
