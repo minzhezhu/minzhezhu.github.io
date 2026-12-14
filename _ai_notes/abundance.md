@@ -14,6 +14,13 @@ sections:
     pdfs:
       zh: /assets/pdf/ai-notes/abundance-section-2-ch.pdf
       en: /assets/pdf/ai-notes/abundance-section-2-en.pdf
+  - number: 4
+    prerequisites: true
+    title: 学习第四节前的预备知识：Perverse sheaf， Perverse Cohomology，Hodge module
+    date: 2026-12-14
+    pdfs:
+      zh: /assets/pdf/ai-notes/abundance-section-4-prerequisites-ch.pdf
+      en: /assets/pdf/ai-notes/abundance-section-4-prerequisites-en.pdf
 ---
 
 <div>

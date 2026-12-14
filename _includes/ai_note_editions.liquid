@@ -8,11 +8,15 @@
   {% assign label = paper.title %}
   {% if entry.number %}
     {% capture label %}{{ paper.title }}, Section {{ entry.number }}{% endcapture %}
-    <h3
-      id="{{ paper.topic | default: paper.title | slugify }}-section-{{ entry.number }}"
-      class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}"
-    >
-      Section {{ entry.number }}. {{ entry.title | escape }}
+    {% capture heading %}Section {{ entry.number }}. {{ entry.title }}{% endcapture %}
+    {% capture anchor %}{{ paper.topic | default: paper.title | slugify }}-section-{{ entry.number }}{% endcapture %}
+    {% if entry.prerequisites %}
+      {% assign label = label | append: ' prerequisites' %}
+      {% assign heading = entry.title %}
+      {% assign anchor = anchor | append: '-prerequisites' %}
+    {% endif %}
+    <h3 id="{{ anchor }}" class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}">
+      {{ heading | escape }}
     </h3>
   {% endif %}
   <div class="periodical">
