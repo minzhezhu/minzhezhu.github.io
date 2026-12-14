@@ -695,6 +695,8 @@ footer.sticky-bottom {
 // Publications
 
 .ai-note-heading {
+  text-wrap: balance;
+
   h1,
   h2 {
     display: inline;
