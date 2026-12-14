@@ -57,8 +57,8 @@ ninja.data = [{
           description: "The proof on a smooth projective surface and what changes in higher dimensions.",
           section: "Ai_notes",handler: () => {
               window.location.href = "/ai-notes/fujita/";
-            },},{id: "ai_notes-log-abundance-in-characteristic-zero",
-          title: 'Log Abundance in Characteristic Zero',
+            },},{id: "ai_notes-a-guide-to-the-proof-of-log-abundance-in-characteristic-zero",
+          title: 'A Guide to the Proof of Log Abundance in Characteristic Zero',
           description: "",
           section: "Ai_notes",handler: () => {
               window.location.href = "/ai-notes/abundance/";
