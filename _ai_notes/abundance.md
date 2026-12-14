@@ -12,15 +12,15 @@ sections:
     title: From Smooth Nonvanishing to Good Minimal Models
     date: 2026-11-29
     pdfs:
-      zh: /assets/pdf/ai-notes/abundance-section-2-ch.pdf
-      en: /assets/pdf/ai-notes/abundance-section-2-en.pdf
+      zh: /assets/pdf/ai-notes/abundance-section-2-ch.pdf?v=6ff6f8df26ab
+      en: /assets/pdf/ai-notes/abundance-section-2-en.pdf?v=a05117bda387
   - number: 4
     prerequisites: true
     title: Section 4. Preparatory Notes on Perverse Sheaves, Perverse Cohomology, and Hodge Modules
     date: 2026-12-14
     pdfs:
-      zh: /assets/pdf/ai-notes/abundance-section-4-prerequisites-ch.pdf
-      en: /assets/pdf/ai-notes/abundance-section-4-prerequisites-en.pdf
+      zh: /assets/pdf/ai-notes/abundance-section-4-prerequisites-ch.pdf?v=d17b90ab298f
+      en: /assets/pdf/ai-notes/abundance-section-4-prerequisites-en.pdf?v=3200856f962a
 ---
 
 <div>
