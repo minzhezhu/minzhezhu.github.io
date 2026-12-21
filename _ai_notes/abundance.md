@@ -15,20 +15,20 @@ sections:
       zh: /assets/pdf/ai-notes/abundance-section-2-ch.pdf?v=6ff6f8df26ab
       en: /assets/pdf/ai-notes/abundance-section-2-en.pdf?v=a05117bda387
   - number: 4
-    prerequisites: true
-    title: Section 4. Preparatory Notes on Perverse Sheaves, Perverse Cohomology, and Hodge Modules
-    date: 2026-12-14
-    pdfs:
-      zh: /assets/pdf/ai-notes/abundance-section-4-prerequisites-ch.pdf?v=d17b90ab298f
-      en: /assets/pdf/ai-notes/abundance-section-4-prerequisites-en.pdf?v=3200856f962a
-  - number: 4
-    prerequisites: true
-    slug: right-d-modules
-    title: Section 4. Preparatory Notes on Right D-Modules and Kodaira–Saito Vanishing
-    date: 2026-12-21
-    pdfs:
-      zh: /assets/pdf/ai-notes/abundance-section-4-right-d-modules-ch.pdf?v=3547d1607707
-      en: /assets/pdf/ai-notes/abundance-section-4-right-d-modules-en.pdf?v=7bcb29ab3614
+    title: Preparatory Notes
+    notes:
+      - title: Perverse Sheaves, Perverse Cohomology, and Hodge Modules
+        slug: prerequisites
+        date: 2026-12-14
+        pdfs:
+          zh: /assets/pdf/ai-notes/abundance-section-4-prerequisites-ch.pdf?v=d17b90ab298f
+          en: /assets/pdf/ai-notes/abundance-section-4-prerequisites-en.pdf?v=3200856f962a
+      - title: Right D-Modules and Kodaira–Saito Vanishing
+        slug: prerequisites-right-d-modules
+        date: 2026-12-21
+        pdfs:
+          zh: /assets/pdf/ai-notes/abundance-section-4-right-d-modules-ch.pdf?v=3547d1607707
+          en: /assets/pdf/ai-notes/abundance-section-4-right-d-modules-en.pdf?v=7bcb29ab3614
 ---
 
 <div>

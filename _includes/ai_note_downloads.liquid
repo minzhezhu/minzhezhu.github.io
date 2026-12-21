@@ -1,0 +1,27 @@
+<div class="periodical">
+  <em
+    ><time datetime="{{ include.entry.date | date: '%Y-%m-%d' }}">{{ include.entry.date | date: '%B %-d, %Y' }}</time></em
+  >
+</div>
+<div class="links">
+  {% if include.entry.pdfs.zh %}
+    <a
+      class="btn btn-sm z-depth-0"
+      href="{{ include.entry.pdfs.zh | relative_url }}"
+      hreflang="zh-Hans"
+      type="application/pdf"
+      aria-label="CH (Chinese PDF), {{ include.label | escape }}"
+      >CH</a
+    >
+  {% endif %}
+  {% if include.entry.pdfs.en %}
+    <a
+      class="btn btn-sm z-depth-0"
+      href="{{ include.entry.pdfs.en | relative_url }}"
+      hreflang="en"
+      type="application/pdf"
+      aria-label="EN (English PDF), {{ include.label | escape }}"
+      >EN</a
+    >
+  {% endif %}
+</div>

@@ -1,52 +1,27 @@
 {% assign paper = include.paper %}
 {% if paper.sections %}
-  {% assign entries = paper.sections | sort: 'number' %}
-{% else %}
-  {% assign entries = '' | split: '' | push: paper %}
-{% endif %}
-{% for entry in entries %}
-  {% assign label = paper.title %}
-  {% if entry.number %}
-    {% capture label %}{{ paper.title }}, Section {{ entry.number }}{% endcapture %}
-    {% capture heading %}Section {{ entry.number }}. {{ entry.title }}{% endcapture %}
-    {% capture anchor %}{{ paper.topic | default: paper.title | slugify }}-section-{{ entry.number }}{% endcapture %}
-    {% if entry.prerequisites %}
-      {% capture label %}{{ paper.title }}, {{ entry.title }}{% endcapture %}
-      {% assign heading = entry.title %}
-      {% assign anchor = anchor | append: '-prerequisites' %}
-      {% if entry.slug %}
-        {% assign anchor = anchor | append: '-' | append: entry.slug %}
-      {% endif %}
-    {% endif %}
+  {% assign sections = paper.sections | sort: 'number' %}
+  {% for section in sections %}
+    {% capture anchor %}{{ paper.topic | default: paper.title | slugify }}-section-{{ section.number }}{% endcapture %}
+    {% capture label %}{{ paper.title }}, Section {{ section.number }}{% endcapture %}
     <h3 id="{{ anchor | escape }}" class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}">
-      {{ heading | escape }}
+      Section {{ section.number }}. {{ section.title | escape }}
     </h3>
-  {% endif %}
-  <div class="periodical">
-    <em
-      ><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%B %-d, %Y' }}</time></em
-    >
-  </div>
-  <div class="links">
-    {% if entry.pdfs.zh %}
-      <a
-        class="btn btn-sm z-depth-0"
-        href="{{ entry.pdfs.zh | relative_url }}"
-        hreflang="zh-Hans"
-        type="application/pdf"
-        aria-label="CH (Chinese PDF), {{ label | escape }}"
-        >CH</a
-      >
+    {% if section.notes %}
+      <div class="pl-3 mt-2">
+        {% for note in section.notes %}
+          {% assign slug = note.slug | default: note.title | slugify %}
+          {% capture note_label %}{{ label }}, {{ note.title }}{% endcapture %}
+          <h4 id="{{ anchor | escape }}-{{ slug }}" class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}">
+            {{ note.title | escape }}
+          </h4>
+          {% include ai_note_downloads.liquid entry=note label=note_label %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include ai_note_downloads.liquid entry=section label=label %}
     {% endif %}
-    {% if entry.pdfs.en %}
-      <a
-        class="btn btn-sm z-depth-0"
-        href="{{ entry.pdfs.en | relative_url }}"
-        hreflang="en"
-        type="application/pdf"
-        aria-label="EN (English PDF), {{ label | escape }}"
-        >EN</a
-      >
-    {% endif %}
-  </div>
-{% endfor %}
+  {% endfor %}
+{% else %}
+  {% include ai_note_downloads.liquid entry=paper label=paper.title %}
+{% endif %}
