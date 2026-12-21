@@ -706,6 +706,13 @@ footer.sticky-bottom {
 
   a.btn {
     margin: 0;
+  }
+}
+
+.ai-note-heading,
+.ai-note-downloads {
+  a.btn {
+    margin-left: 0;
     padding: 0.25rem 1rem;
     color: var(--global-text-color);
     border: 1px solid currentColor;
