@@ -11,11 +11,14 @@
     {% capture heading %}Section {{ entry.number }}. {{ entry.title }}{% endcapture %}
     {% capture anchor %}{{ paper.topic | default: paper.title | slugify }}-section-{{ entry.number }}{% endcapture %}
     {% if entry.prerequisites %}
-      {% assign label = label | append: ' prerequisites' %}
+      {% capture label %}{{ paper.title }}, {{ entry.title }}{% endcapture %}
       {% assign heading = entry.title %}
       {% assign anchor = anchor | append: '-prerequisites' %}
+      {% if entry.slug %}
+        {% assign anchor = anchor | append: '-' | append: entry.slug %}
+      {% endif %}
     {% endif %}
-    <h3 id="{{ anchor }}" class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}">
+    <h3 id="{{ anchor | escape }}" class="h6 font-weight-normal mb-0{% unless forloop.first %} mt-3{% endunless %}">
       {{ heading | escape }}
     </h3>
   {% endif %}
