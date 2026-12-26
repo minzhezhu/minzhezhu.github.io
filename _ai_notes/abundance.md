@@ -29,6 +29,12 @@ sections:
         pdfs:
           zh: /assets/pdf/ai-notes/abundance-section-4-right-d-modules-ch.pdf?v=3547d1607707
           en: /assets/pdf/ai-notes/abundance-section-4-right-d-modules-en.pdf?v=7bcb29ab3614
+      - title: Direct Images under Closed Embeddings and Local Cohomology
+        slug: prerequisites-direct-images-closed-embeddings
+        date: 2026-12-25
+        pdfs:
+          zh: /assets/pdf/ai-notes/abundance-section-4-direct-images-closed-embeddings-ch.pdf?v=dcfcd4b8dd24
+          en: /assets/pdf/ai-notes/abundance-section-4-direct-images-closed-embeddings-en.pdf?v=b39497d5520b
 ---
 
 <div>
